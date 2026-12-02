@@ -1,7 +1,10 @@
 package usuarios;
 
+import interfaces.Comentable;
+import interfaces.Reportable;
+
 //implements Comentable, Reportable
-public class Pagina extends Usuario {
+public class Pagina extends Usuario implements Comentable, Reportable {
 
 	private String razonSocial;
 	private int cantidadSeguidores;
@@ -47,4 +50,14 @@ public class Pagina extends Usuario {
 	}
 
 	// aca van los metodos de Comentable y Reportable
+	
+	@Override
+	public void comentar(String autor, String texto) {
+		System.out.println(autor + " Comento en la pagina: " + texto);
+	}
+	
+	@Override
+	public void reportar(String motivo) {
+		System.out.println("Esta pagina fue reportada por: " + motivo);
+	}
 }
